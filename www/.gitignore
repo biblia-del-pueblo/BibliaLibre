@@ -2,4 +2,6 @@
 !.gitignore
 !book-covers/
 !book-covers/**
+!onlinebible/
+!onlinebible/**
 book-covers/*.zip

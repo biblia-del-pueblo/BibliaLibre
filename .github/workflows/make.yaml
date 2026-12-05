@@ -170,6 +170,22 @@ jobs:
           git push origin HEAD:publish
         fi
 
+    # Publishes the browser (WebAssembly) version of CrossBible, compiled ahead of time (AOT), to www/onlinebible. AOT
+    # needs the wasm-tools workload. This runs after the commit step on purpose: the published files are build output
+    # that goes only into the Pages artifact and must not be committed to the repository.
+    - name: Install the wasm-tools workload
+      run: dotnet workload install wasm-tools
+
+    - name: Publish CrossBible.Browser (AOT) to www/onlinebible
+      run: |
+        dotnet publish CrossBible/CrossBible.Browser/CrossBible.Browser.csproj \
+          -c ${{ matrix.configuration }} \
+          -p:RunAOTCompilation=true \
+          -p:WasmBuildNative=true \
+          -o CrossBible/CrossBible.Browser/publish
+        mkdir -p www/onlinebible
+        cp -r CrossBible/CrossBible.Browser/publish/wwwroot/. www/onlinebible/
+
     # The www folder becomes the GitHub Pages site of this repository (https://<owner>.github.io/BibliaLibre/, so
     # .../books/index.json is what the BibleReader reads). No token is needed: the deploy job below uses the
     # permissions of the workflow. In the settings of the repository, Pages > Source has to be "GitHub Actions".
