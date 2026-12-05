@@ -1,3 +1,6 @@
 [submodule "BibleMarkdown"]
 	path = BibleMarkdown
 	url = https://github.com/biblia-del-pueblo/BibleMarkdown
+[submodule "CrossBible"]
+	path = CrossBible
+	url = https://github.com/biblia-del-pueblo/CrossBible
